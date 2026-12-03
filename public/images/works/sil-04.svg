@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="864" height="1152" viewBox="0 0 864 1152">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e4da"/><stop offset="1" stop-color="#4a463e"/></linearGradient>
+<radialGradient id="v" cx="0.5" cy="0.45" r="0.9"><stop offset="0.62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#29261f" stop-opacity="0.5"/></radialGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+</defs>
+<rect width="864" height="1152" fill="url(#g)"/>
+<path d="M0 348 C 172.8 245, 388.8 450, 535.68 286 S 777.6 450, 864 348 L 864 1152 L 0 1152 Z" fill="#c8c1b3" opacity="0.92"/><path d="M0 441 C 172.8 314, 388.8 569, 535.68 365 S 777.6 569, 864 441 L 864 1152 L 0 1152 Z" fill="#8f887b" opacity="0.86"/><path d="M0 604 C 172.8 504, 388.8 704, 535.68 544 S 777.6 704, 864 604 L 864 1152 L 0 1152 Z" fill="#8f887b" opacity="0.80"/><rect x="0" y="420" width="864" height="253" fill="#e9e4da" opacity="0.28"/><path d="M0 755 C 172.8 637, 388.8 873, 535.68 684 S 777.6 873, 864 755 L 864 1152 L 0 1152 Z" fill="#4a463e" opacity="0.74"/><path d="M0 886 C 172.8 778, 388.8 994, 535.68 821 S 777.6 994, 864 886 L 864 1152 L 0 1152 Z" fill="#29261f" opacity="0.68"/><circle cx="512" cy="207" r="58" fill="#e9e4da" opacity="0.85"/>
+<rect width="864" height="1152" fill="url(#v)"/>
+<rect width="864" height="1152" filter="url(#grain)" opacity="0.05"/>
+</svg>
