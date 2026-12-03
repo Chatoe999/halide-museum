@@ -1,0 +1,76 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Photographer {
+  id                 String       @id @default(cuid())
+  slug               String       @unique
+  name               String
+  born               Int
+  nationality        String
+  bio                String
+  portraitUrl        String
+  monographTitle     String
+  monographYear      Int
+  monographPublisher String
+  works              Work[]
+  exhibitions        Exhibition[]
+}
+
+model Exhibition {
+  id             String       @id @default(cuid())
+  slug           String       @unique
+  title          String
+  subtitle       String
+  curator        String
+  summary        String
+  essayTitle     String
+  essay          String
+  room           String
+  startDate      String
+  endDate        String
+  status         String // "now" | "soon"
+  featured       Boolean      @default(false)
+  sortOrder      Int          @default(0)
+  photographerId String?
+  photographer   Photographer? @relation(fields: [photographerId], references: [id])
+  works          Work[]
+}
+
+model Work {
+  id               String      @id @default(cuid())
+  slug             String      @unique
+  title            String
+  year             Int
+  medium           String
+  imageUrl         String
+  aspect           String // e.g. "3/2", "3/4", "4/3", "7/4"
+  printWidthCm     Int
+  printHeightCm    Int
+  editionSize      Int?
+  editionAvailable Int?
+  price            Int? // EUR
+  forSale          Boolean     @default(false)
+  theme            String // portraiture | landscape | documentary | conceptual
+  locationNote     String?
+  sortOrder        Int         @default(0)
+  exhibitionId     String?
+  exhibition       Exhibition? @relation(fields: [exhibitionId], references: [id])
+  photographerId   String?
+  photographer     Photographer? @relation(fields: [photographerId], references: [id])
+}
+
+model Inquiry {
+  id        String   @id @default(cuid())
+  workId    String
+  workTitle String
+  name      String
+  email     String
+  message   String?
+  createdAt DateTime @default(now())
+}
